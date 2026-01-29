@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">➕ Add New Student</h2>
+
+    <form action="/add" method="post" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium">Name</label>
+            <input type="text" name="name" required
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Roll Number</label>
+            <input type="text" name="roll" required
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Class</label>
+            <input type="text" name="student_class" required
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Email</label>
+            <input type="email" name="email"
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Phone</label>
+            <input type="text" name="phone"
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">
+            Add Student
+        </button>
+    </form>
+
+    <a href="/" class="block text-center mt-4 text-blue-600 hover:underline">← Back to Home</a>
+</div>
+
+</body>
+</html>

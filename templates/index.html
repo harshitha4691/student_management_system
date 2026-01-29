@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div style="text-align: right; margin-bottom: 15px;">
+    <a href="/logout" style="
+        padding: 6px 12px;
+        background: #dc3545;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+    ">Logout</a>
+</div>
+
+
+<div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">🎓 Student Management System</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="mb-4 p-3 rounded
+        {% if category == 'success' %} bg-green-100 text-green-700
+        {% else %} bg-red-100 text-red-700 {% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+    <div class="flex justify-between items-center mb-4">
+        <a href="/add" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">+ Add Student</a>
+
+        <form action="/search" method="get" class="flex">
+            <input type="text" name="q" placeholder="Search by name or roll"
+                   class="border px-3 py-2 rounded-l focus:outline-none">
+            <button class="bg-green-600 text-white px-4 py-2 rounded-r hover:bg-green-700">Search</button>
+        </form>
+    </div>
+
+    <div class="bg-white shadow rounded overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="p-3">Name</th>
+                <th class="p-3">Roll</th>
+                <th class="p-3">Class</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Phone</th>
+                <th class="p-3">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for student in students %}
+            <tr class="border-t hover:bg-gray-50">
+                <td class="p-3">{{ student[1] }}</td>
+                <td class="p-3">{{ student[2] }}</td>
+                <td class="p-3">{{ student[3] }}</td>
+                <td class="p-3">{{ student[4] }}</td>
+                <td class="p-3">{{ student[5] }}</td>
+                <td class="p-3 space-x-2">
+                    <a href="/edit/{{ student[0] }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Edit</a>
+                    <a href="/delete/{{ student[0] }}" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                       onclick="return confirm('Delete this student?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div style="margin-top:20px; text-align:center;">
+    {% if page > 1 %}
+        <a href="/?page={{ page-1 }}">⬅ Previous</a>
+    {% endif %}
+
+    <span style="margin: 0 10px;">
+        Page {{ page }} of {{ total_pages }}
+    </span>
+
+    {% if page < total_pages %}
+        <a href="/?page={{ page+1 }}">Next ➡</a>
+    {% endif %}
+</div>
+
+
+        {% if students|length == 0 %}
+        <p class="text-center p-6 text-gray-500">No students found.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

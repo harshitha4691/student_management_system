@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">✏️ Edit Student</h2>
+
+    <form action="/update/{{ student[0] }}" method="post" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium">Name</label>
+            <input type="text" name="name" value="{{ student[1] }}" required
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Roll Number</label>
+            <input type="text" name="roll" value="{{ student[2] }}" required
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Class</label>
+            <input type="text" name="student_class" value="{{ student[3] }}" required
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Email</label>
+            <input type="email" name="email" value="{{ student[4] }}"
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Phone</label>
+            <input type="text" name="phone" value="{{ student[5] }}"
+                   class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600 transition">
+            Update Student
+        </button>
+    </form>
+
+    <a href="/" class="block text-center mt-4 text-blue-600 hover:underline">← Back to Home</a>
+</div>
+
+</body>
+</html>
